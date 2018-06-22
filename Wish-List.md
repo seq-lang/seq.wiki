@@ -5,6 +5,7 @@
 ### Syntax revamp
 
   - Python-like blocks
-  - Branching
+  - `print` and `for` as statements
   - Implicit function types
+  - <b>[?]</b> Branching
   - <b>[?]</b> Point-free style

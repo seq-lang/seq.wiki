@@ -9,3 +9,8 @@
   - Implicit function types
   - <b>[?]</b> Branching
   - <b>[?]</b> Point-free style
+
+### Benchmarking
+
+  - Implement several actual, usable applications
+  - Benchmark in terms of memory/runtime and code usage

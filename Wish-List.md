@@ -1,9 +1,8 @@
 ### OCaml port
 
-... starting with writing the parser using Menhir.
+> *Ibrahim:* booked; on it right now, deadline `Fri 6/29` or earlier
 
-### Syntax revamp
-
+... starting with writing the parser using Menhir
   - Python-like blocks
   - `print` and `for` as statements
   - Implicit function types

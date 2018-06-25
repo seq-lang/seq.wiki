@@ -9,6 +9,11 @@
   - <b>[?]</b> Branching
   - <b>[?]</b> Point-free style
 
+### Language features
+
+  - Pattern matching (specifically for sequence type)
+  - Parallelism syntax
+
 ### Benchmarking
 
   - Implement several actual, usable applications

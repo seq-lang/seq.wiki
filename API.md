@@ -72,3 +72,35 @@ Create with `types::OptionalType::get(optType)`, where `optType` is the type of 
 #### `GenericType`
 
 Create with `types::GenericType::get()`; realize with `realize(type)`.
+
+# Expressions
+
+Unary and binary expressions take a `Op` parameter, indicating the operation (e.g. `+`, `-`, `*`, etc.). This can be obtained with the `uop(name)` and `bop(name)` functions. For example, `uop("-")` returns the unary `-` operator, and `bop("+")` returns the binary `+` operator.
+
+#### `UOpExpr`
+
+Create with `new UOpExpr(op, lhs)`, where `op` is the operation and `lhs` is the left hand side `Expr`.
+
+#### `BOpExpr`
+
+Create with `new UOpExpr(op, lhs, rhs)`, where `op` is the operation and `lhs`/`rhs` are the left/right hand side `Expr`s.
+
+#### `CondExpr`
+
+Create with `new CondExpr(cond, ifTrue, ifFalse)`, where all arguments are `Expr`s.
+
+#### `MatchExpr`
+
+Create with `new MatchExpr()`. Set matched value with `setValue(expr)` and add cases with `addCase(pattern, expr)`.
+
+#### `ConstructExpr`
+
+Create with `new ConstructExpr(type, argsVec)`, where `type` is the type to be constructed and `argsVec` is a vector of argument expressions.
+
+#### `OptExpr`
+
+Create with `new OptExpr(expr)` where `expr` is the value to be put in the optional.
+
+#### `DefaultExpr`
+
+Create with `new DefaultExpr(type)`, where `type` is the type whose default value will be created.

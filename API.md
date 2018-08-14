@@ -77,6 +77,24 @@ Create with `types::GenericType::get()`; realize with `realize(type)`.
 
 Unary and binary expressions take a `Op` parameter, indicating the operation (e.g. `+`, `-`, `*`, etc.). This can be obtained with the `uop(name)` and `bop(name)` functions. For example, `uop("-")` returns the unary `-` operator, and `bop("+")` returns the binary `+` operator.
 
+Examples of where the corresponding expression would be used are given in parenthesis after the class names below.
+
+#### `IntExpr` (`10`)
+
+Create with `new IntExpr(n)` where `n` is a signed 64-bit integer.
+
+#### `FloatExpr` (`3.14`)
+
+Create with `new FloatExpr(f)` where `f` is a double value.
+
+#### `BoolExpr` (`true`)
+
+Create with `new BoolExpr(b)` where `b` is a boolean value.
+
+#### `StrExpr` (`"hello world"`)
+
+Create with `new StrExpr(s)` where `s` is a string.
+
 #### `UOpExpr` (`*a`)
 
 Create with `new UOpExpr(op, lhs)`, where `op` is the operation and `lhs` is the left hand side `Expr`.
@@ -120,3 +138,27 @@ Create with `new GetElemExpr(expr, name)`, where `expr` is the value whose membe
 #### `GetStaticElemExpr` (`MyClass.bar`)
 
 Create with `new GetStaticElemExpr(type, name)`, where `type` is the type whose static member were extracting and `name` is the name of the member.
+
+#### `MethodExpr` (`t.bar(42)`)
+
+Create with `new MethodExpr(expr, method)`, where `expr` is an expression and `method` is a `BaseFunc` representing the method. This constructs a method object (struct of value and function). Generally, `GetElemExpr` can be used instead of `MethodExpr`; the latter us useful mostly when dealing with generic methods, where the method must be type-instantiated and hence an explicit reference to the `BaseFunc` object is needed.
+
+#### `ArrayLookupExpr` (`arr[i]`)
+
+Create with `new ArrayLookupExpr(arr, idx)`, where both arguments are expressions.
+
+#### `ArraySliceExpr` (`arr[a:b]`, `arr[a:]`, `arr[:b]`)
+
+Create with `new ArraySliceExpr(arr, from, to)`, where all arguments are expressions and either `from` or `to` (but not both, currently) can be null.
+
+#### `RecordExpr` (`("x", 42, 3.14)`, `(name "Bob", age: 42)`)
+
+Create with `new RecordExpr(exprVec, nameVec)`, where `exprVec` is a vector of element expressions and `nameVec` is a string vector of element names. For unnamed elements, the corresponding entry of `nameVec` should be an empty string.
+
+#### `VarExpr` (`a = 10 ... print a`)
+
+Create with `new VarExpr(var)` where `var` is a `Var` instance. Variable expressions are essentially variable lookups.
+
+#### `FuncExpr` (`def f(){} ... f(x)`)
+
+Create with `new FuncExpr(func)` where `func` is a `BaseFunc` instance. Function expressions are essentially function lookups, similar to variable expressions.

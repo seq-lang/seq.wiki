@@ -263,11 +263,11 @@ Additionally:
 
 This is a barebones wrapper around an LLVM function that at this point is only used internally.
 
-#### Patterns
+# Patterns
 
 TODO
 
-#### Important Notes
+# Important Notes
 
   - Notice that symbols must be completely managed by the parser. These classes return `Var` instances representing variables (e.g. from assignment, iteration variables, etc.), but the parser is responsible for maintaining a symbol table associating names to these variables, managing scopes, etc.
 

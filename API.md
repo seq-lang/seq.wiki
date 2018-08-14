@@ -15,10 +15,60 @@ There are several base classes that make up most of the code generation:
 
 From this point onward, `using namespace seq` is assumed.
 
-# `Type`
+# Types
 
 Type objects are essentially independent of anything else in the codebase, and can generally be created very easily.
 
-### `IntType`:
+#### `VoidType`:
 
-Create with `types::IntType::get
+Create with `types::VoidType::get()`. This type is really only useful as a function return type.
+
+#### `IntType`:
+
+Create with `types::IntType::get()`.
+
+#### `FloatType`:
+
+Create with `types::FloatType::get()`.
+
+#### `BoolType`:
+
+Create with `types::BoolType::get()`.
+
+#### `StrType`:
+
+Create with `types::StrType::get()`.
+
+#### `SeqType`:
+
+Create with `types::SeqType::get()`.
+
+#### `ArrayType`:
+
+Create with `types::ArrayType::get(baseType)`, where `baseType` is the base type of the array.
+
+#### `RecordType`:
+
+Create with `types::RecordType::get(typesVec, namesVec)`, where `typesVec` a vector of types representing the internal types of the record, and `namesVec` is a vector of field names (optional) used in member lookups.
+
+Example (pseudocode):
+
+    T = RecordType({Int, Float}, {"a", "b"})
+    v = T(42, 3.14)
+    print v.a  # 42
+
+#### `FuncType`:
+
+Create with `types::FuncType::get(inTypes, outType)`, where `inTypes` is a vector of argument types and `outType` is the function output type.
+
+#### `RefType`:
+
+Create with `types::RefType::get(name)`, where `name` (string) is the name of the corresponding class. Set fields with `setContents(recType)`, where `recType` is a `RecordType` instance containing the fields of the class. Methods can be added with `addMethod(name, baseFunc)`, where `name` (string) is the method name and `baseFunc` is a `BaseFunc` instance representing the method. Methods should take `this`/`self` as a first argument.
+
+#### `OptionalType`
+
+Create with `types::OptionalType::get(optType)`, where `optType` is the type of the underlying optional value.
+
+#### `GenericType`
+
+Create with `types::GenericType::get()`; realize with `realize(type)`.

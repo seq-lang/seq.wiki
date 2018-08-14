@@ -46,6 +46,8 @@ Create with `types::SeqType::get()`.
 
 Create with `types::ArrayType::get(baseType)`, where `baseType` is the base type of the array.
 
+> @inumanag: so generic arrays are not supported (as of now, I have to do `[] of something` or `[1]`?)
+
 #### `RecordType`
 
 Create with `types::RecordType::get(typesVec, namesVec)`, where `typesVec` a vector of types representing the internal types of the record, and `namesVec` is a vector of field names (optional) used in member lookups.
@@ -55,6 +57,8 @@ Example (pseudocode):
     T = RecordType({Int, Float}, {"a", "b"})
     v = T(42, 3.14)
     print v.a  # 42
+
+> @inumanag: tuples are Records with empty names?
 
 #### `FuncType`
 
@@ -75,6 +79,8 @@ Create with `types::OptionalType::get(optType)`, where `optType` is the type of 
 #### `GenericType`
 
 Create with `types::GenericType::get()`; realize with `realize(type)`.
+
+> @inumanag: what is `realize`?
 
 # Expressions
 
@@ -106,6 +112,8 @@ Create with `new UOpExpr(op, lhs)`, where `op` is the operation and `lhs` is the
 
 Create with `new UOpExpr(op, lhs, rhs)`, where `op` is the operation and `lhs`/`rhs` are the left/right hand side `Expr`s.
 
+> @inumanag: this includes comparison expressions (`a < 3`)?
+
 #### `CondExpr` (`a if c else b`)
 
 Create with `new CondExpr(cond, ifTrue, ifFalse)`, where all arguments are `Expr`s.
@@ -113,6 +121,8 @@ Create with `new CondExpr(cond, ifTrue, ifFalse)`, where all arguments are `Expr
 #### `MatchExpr` (`match v: case 1: "one", case 2: "two", case _: "other"`)
 
 Create with `new MatchExpr()`. Set matched value with `setValue(expr)` and add cases with `addCase(pattern, expr)`.
+
+> @inumanag: `pattern` and `expr` are expressions, arrays of expressions or what?
 
 #### `ConstructExpr` (`MyClass(x, y, z)`)
 
@@ -126,17 +136,25 @@ Create with `new OptExpr(expr)` where `expr` is the value to be put in the optio
 
 Create with `new DefaultExpr(type)`, where `type` is the type whose default value will be created.
 
+> @inumanag: ???
+
 #### `ArrayExpr` (`Int[10]`)
 
 Create with `new ArrayExpr(type, count)` where `type` is the array base type, and `count` is an expression indicating the number of array elements.
+
+> @inumanag: do you have array append? how to interpret `a = [1, 2, 3]`?
 
 #### `CallExpr` (`f(x,y,z)`)
 
 Create with `new CallExpr(func, argsVec)`, where `func` is an expression representing the function to be called, and `argsVec` is a vector of argument expressions.
 
+> @inumanag: named arguments do not exist, I persume?
+
 #### `GetElemExpr` (`t.foo`, `t.1`)
 
 Create with `new GetElemExpr(expr, name)`, where `expr` is the value whose member were extracting and `name` is the name of the member (`name` can also be a 1-based integer indicating the position of the field).
+
+> @inumanag: how about `f.a.b.c`? or `f[1].z`?
 
 #### `GetStaticElemExpr` (`MyClass.bar`)
 
@@ -158,9 +176,13 @@ Create with `new ArraySliceExpr(arr, from, to)`, where all arguments are express
 
 Create with `new RecordExpr(exprVec, nameVec)`, where `exprVec` is a vector of element expressions and `nameVec` is a string vector of element names. For unnamed elements, the corresponding entry of `nameVec` should be an empty string.
 
+> @inumanag: this is basically tuple? also you do dynamic lookup for types ala ocaml?
+
 #### `VarExpr` (`var a = 10 ... print a`)
 
 Create with `new VarExpr(var)` where `var` is a `Var` instance. Variable expressions are essentially variable lookups.
+
+> @inumanag: so `a + b + c` is basically `BinExpr(VarExpr(a), bop(+), BinExpr(VarExpr(b), bop(-), VarExpr(c))? you keep table internally?
 
 #### `FuncExpr` (`def f(){} ... f(x)`)
 
@@ -195,6 +217,8 @@ Create with `new Assign(var, expr)` where `var` is the `Var` instance to be reas
 #### `AssignIndex` (`a[i] = 10`)
 
 Create with `new AssignIndex(arr, idx, value)` where all arguments are expressions.
+
+> @inumanag: why this cannot be covered by `Assign` (same as below)?  How about `a[5].x[4] = 10`? also `a, b = 1, 2` is not supported (nor any kind of tuple unpacking?)
 
 #### `AssignMember` (`a.foo = 10`)
 

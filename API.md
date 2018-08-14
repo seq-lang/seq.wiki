@@ -262,3 +262,13 @@ Additionally:
 #### `BaseFuncLite`
 
 This is a barebones wrapper around an LLVM function that at this point is only used internally.
+
+#### Patterns
+
+TODO
+
+#### Important Notes
+
+  - Notice that symbols must be completely managed by the parser. These classes return `Var` instances representing variables (e.g. from assignment, iteration variables, etc.), but the parser is responsible for maintaining a symbol table associating names to these variables, managing scopes, etc.
+
+  - All `Stmt` objects need to have a reference to the `BaseFunc` instance to which they belong, be it a `SeqModule` or `Func`. This can be set via `setBase(baseFunc)`. It may be possible to do this automatically, but for now it has to be set manually.

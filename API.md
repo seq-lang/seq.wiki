@@ -10,7 +10,7 @@ There are several base classes that make up most of the code generation:
   - `seq::Stmt`: Statement base class, from which all statements (e.g. `if`, `for`, `while`, `match`) are derived. Statement objects often contain `Expr` objects internally (e.g. a `while` statement would contain an `Expr` representing its condition). Moreover, statement objects often contain either one or multiple `Block` objects (explained below) for storing lists of statements (e.g. a `while` would contain a single `Block` representing its body; a `if` might contain several `Block`s for its `elif` clauses.
   - `seq::Block`: Just a list of `Stmt` objects. A new statement can be added to the block via `block.add(stmt)`.
   - `seq::BaseFunc`: Function base class, with several important subclasses:
-    - `seq::SeqModule`: The top-level function, containing all the code at the top level of the program. Contains a `Block` of statements (exposed via `getBlock()`) and a `Var` of its arguments (string array; exposed via `getArgVar()`).
+    - `seq::SeqModule`: The top-level function, containing all the code at the top level of the program.
     - `seq::Func`: Represents a function defined in a program. Explained in greater detail below.
 
 From this point onward, `using namespace seq` is assumed.
@@ -236,3 +236,29 @@ Create with `new Break()`.
 #### `Continue` (`continue`)
 
 Create with `new Continue()`.
+
+# Modules and Functions
+
+#### `SeqModule`
+
+Create with `new SeqModule()`. Contains a `Block` of statements (exposed via `getBlock()`) and a `Var` of its arguments (string array; exposed via `getArgVar()`).
+
+#### `Func`
+
+Create with `new Func()`. Then:
+
+  - `setIns(inTypes)` sets the input types of the function, where `inTypes` is a vector of types.
+  - `setOut(outType)` sets the output type of the function.
+  - `setName(name)` sets the name of the function to the string `name`.
+  - `setArgNames(argNames)` sets the argument names of the function, where `argNames` is a vector of strings.
+  - `setGen()` marks this function to be a generator.
+
+Additionally:
+
+  - `getBlock()` returns the block representing the function's scope.
+  - `getArgVar(name)` returns the `Var` corresponding to the argument with string name `name`.
+  - `getFuncType()` return a `FuncType` instance representing this function's type.
+
+#### `BaseFuncLite`
+
+This is a barebones wrapper around an LLVM function that at this point is only used internally.

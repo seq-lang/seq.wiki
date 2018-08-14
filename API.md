@@ -1,5 +1,3 @@
-(work in progress)
-
 # Basics
 
 There are several base classes that make up most of the code generation:
@@ -12,6 +10,7 @@ There are several base classes that make up most of the code generation:
   - `seq::BaseFunc`: Function base class, with several important subclasses:
     - `seq::SeqModule`: The top-level function, containing all the code at the top level of the program.
     - `seq::Func`: Represents a function defined in a program. Explained in greater detail below.
+  - `seq::Pattern`: Represents the pattern sub-syntax for match statements and expressions.
 
 From this point onward, `using namespace seq` is assumed.
 
@@ -265,7 +264,57 @@ This is a barebones wrapper around an LLVM function that at this point is only u
 
 # Patterns
 
-TODO
+#### `Wildcard` (`case _`, `case x`)
+
+Create with `new Wildcard()`. `getVar()` can be used to refer to the variable that will capture what is matched by this pattern.
+
+#### `BoundPattern` (`case a @ 1...10`)
+
+Create with `new BoundPattern(pattern)` where `pattern` is the pattern being bound by a variable. `getVar()` can be used to refer to the variable that will capture what is matched by this pattern.
+
+#### `StarPattern` (`case [1, ..., 42]`)
+
+Create with `new StarPattern()`. This object is only an indicator and should only be used in array patterns.
+
+#### `IntPattern` (`case 42`)
+
+Create with `new IntPattern(n)` where `n` is the integer being matched against.
+
+#### `BoolPattern` (`case false`)
+
+Create with `new BoolPattern(b)` where `b` is the boolean being matched against.
+
+#### `StrPattern` (`case "hello"`)
+
+Create with `new StrPattern(s)` where `s` is the string being matched against.
+
+#### `RecordPattern` (`case (1, "x", false)`)
+
+Create with `new RecordPattern(patternVec)` where `patternVec` is a vector of patterns representing the record elements.
+
+#### `ArrayPattern` (`case [1,2,3,4]`)
+
+Create with `new ArrayPattern(patternVec)` where `patternVec` is a vector of patterns representing the array elements.
+
+#### `SeqPattern` (`case s"A_GT...G"`)
+
+Create with `new SeqPattern(seq)` where `seq` is a string encoding the pattern. Currently, this must be a string of `A`, `C`, `G`, `T`, `N`, `_` (wildcard base) or `...` (zero or more wildcard bases).
+
+#### `OptPattern` (`case Some(42)`, `case None`)
+
+Create with `new OptPattern(pattern)`, where `pattern` is the pattern to match the value stored in the optional against, or null if this is the empty-optional pattern.
+
+#### `RangePattern` (`case 1...10`)
+
+Create with `new RangePattern(a, b)`, where `a` and `b` are the integer endpoints of the interval.
+
+#### `OrPattern` (`case 1 | 5 | 10`)
+
+Create with `new OrPattern(patternVec)`, where `patternVec` is the vector of patterns to match against.
+
+#### `GuardedPattern` (`case x if x%2 == 0`)
+
+Create with `new GuardedPattern(pattern, expr)` where `pattern` is the pattern to match against and `expr` is the condition to check once the pattern is matched.
 
 # Important Notes
 

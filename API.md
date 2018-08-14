@@ -220,3 +220,19 @@ Create with `new While(expr)` where `expr` is the condition of the loop. The `Bl
 #### `For` (`for a in v: print a`)
 
 Create with `new For(expr)` where `expr` is the generator to be iterated over. The `Block` representing the statement's scope can then be obtained with `getBlock()`, and the loop variable can be obtained with `getVar()`.
+
+#### `Return` (`return 10`)
+
+Create with `new Return(expr)` where `expr` is the value to be returned. `expr` can be null for functions returning void.
+
+#### `Yield` (`yield 10`)
+
+Create with `new Yield(expr)` where `expr` if the value to be yielded. `expr` can be null for generators yielding void.
+
+#### `Break` (`break`)
+
+Create with `new Break()`.
+
+#### `Continue` (`continue`)
+
+Create with `new Continue()`.

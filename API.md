@@ -99,7 +99,7 @@ Create with `new BoolExpr(b)` where `b` is a boolean value.
 
 Create with `new StrExpr(s)` where `s` is a string.
 
-#### `UOpExpr` (`*a`)
+#### `UOpExpr` (`-a`)
 
 Create with `new UOpExpr(op, lhs)`, where `op` is the operation and `lhs` is the left hand side `Expr`.
 

@@ -61,6 +61,10 @@ Example (pseudocode):
 
 Create with `types::FuncType::get(inTypes, outType)`, where `inTypes` is a vector of argument types and `outType` is the function output type.
 
+#### `GenType`
+
+Create with `types::GenType::get(inTypes, outType)`, where `inTypes` is a vector of argument types and `outType` is the generator output type.
+
 #### `RefType`
 
 Create with `types::RefType::get(name)`, where `name` (string) is the name of the corresponding class. Set fields with `setContents(recType)`, where `recType` is a `RecordType` instance containing the fields of the class. Methods can be added with `addMethod(name, baseFunc)`, where `name` (string) is the method name and `baseFunc` is a `BaseFunc` instance representing the method. Methods should take `this`/`self` as a first argument.
@@ -155,10 +159,64 @@ Create with `new ArraySliceExpr(arr, from, to)`, where all arguments are express
 
 Create with `new RecordExpr(exprVec, nameVec)`, where `exprVec` is a vector of element expressions and `nameVec` is a string vector of element names. For unnamed elements, the corresponding entry of `nameVec` should be an empty string.
 
-#### `VarExpr` (`a = 10 ... print a`)
+#### `VarExpr` (`var a = 10 ... print a`)
 
 Create with `new VarExpr(var)` where `var` is a `Var` instance. Variable expressions are essentially variable lookups.
 
 #### `FuncExpr` (`def f(){} ... f(x)`)
 
 Create with `new FuncExpr(func)` where `func` is a `BaseFunc` instance. Function expressions are essentially function lookups, similar to variable expressions.
+
+# Statements
+
+#### `Print` (`print "hello world"`)
+
+Create with `new Print(expr)` where `expr` is the expression to be printed.
+
+#### `ExprStmt` (`2 + 2`, `f(x)`)
+
+Create with `new ExprStmt(expr)` where `expr` is the expression to be evaluated.
+
+#### `VarStmt` (`var a = 10`)
+
+Create with `new VarStmt(expr)` where `expr` is the value to be assigned to the variable. The corresponding `Var` instance can be obtained with `getVar()`.
+
+Typical use case (pseudocode):
+
+    PARSE: var a = 10
+    -----------------
+    s = new VarStmt(new IntExpr(10))
+    currentBlock.add(s)
+    symbols.add("a", s.getVar())
+
+#### `Assign` (`a = 10`)
+
+Create with `new Assign(var, expr)` where `var` is the `Var` instance to be reassigned and `expr` is the value to be assigned to it.
+
+#### `AssignIndex` (`a[i] = 10`)
+
+Create with `new AssignIndex(arr, idx, value)` where all arguments are expressions.
+
+#### `AssignMember` (`a.foo = 10`)
+
+Create with `new AssignMember(expr, name, value)` where `expr` is the value whose member we're assigning, `name` is the string name of the member, and value is the expression we're assigning to it.
+
+#### `If` (`if a {...} elif b {...} else {...}`)
+
+Create with `new If()`. Then:
+  - `addCond(expr)` adds a condition (i.e. `if cond` or `elif cond`) and returns a `Block` corresponding to that branch's scope. Inner statements can then be added to this block.
+  - `addElse()` adds an `else` clause and returns a `Block` corresponding to that branch's scope. Inner statements can then be added to this block.
+
+#### `Match` (`match v: case 42 {...} case 43...100 {...} case _ {...}`)
+
+Create with `new Match()`. Then:
+  - `setValue(expr)` sets the value being matched.
+  - `addCase(pattern)` adds a case to the match statement and returns a `Block` corresponding to that branch's scope. Inner statements can then be added to this block.
+
+#### `While` (`while n < 10: n = n + 1`)
+
+Create with `new While(expr)` where `expr` is the condition of the loop. The `Block` representing the statement's scope can then be obtained with `getBlock()`.
+
+#### `For` (`for a in v: print a`)
+
+Create with `new For(expr)` where `expr` is the generator to be iterated over. The `Block` representing the statement's scope can then be obtained with `getBlock()`, and the loop variable can be obtained with `getVar()`.

@@ -47,6 +47,7 @@ Create with `types::SeqType::get()`.
 Create with `types::ArrayType::get(baseType)`, where `baseType` is the base type of the array.
 
 > @inumanag: so generic arrays are not supported (as of now, I have to do `[] of something` or `[1]`?)
+> @arshajii: Yes that's right; not yet supported.
 
 #### `RecordType`
 
@@ -59,6 +60,7 @@ Example (pseudocode):
     print v.a  # 42
 
 > @inumanag: tuples are Records with empty names?
+> @arshajii: Sure; I was basically using tuple and record interchangeably.
 
 #### `FuncType`
 
@@ -81,6 +83,7 @@ Create with `types::OptionalType::get(optType)`, where `optType` is the type of 
 Create with `types::GenericType::get()`; realize with `realize(type)`.
 
 > @inumanag: what is `realize`?
+> @arshajii: e.g. if I have `MyClass[T]`, `T` would be a `GenericType` instance. Then if I have `MyClass[Int]` I would call `T.realize(Int)`, i.e. it just sets the underlying type. We should discuss generics though since it also depends on cloning and whatnot.
 
 # Expressions
 
@@ -113,6 +116,7 @@ Create with `new UOpExpr(op, lhs)`, where `op` is the operation and `lhs` is the
 Create with `new UOpExpr(op, lhs, rhs)`, where `op` is the operation and `lhs`/`rhs` are the left/right hand side `Expr`s.
 
 > @inumanag: this includes comparison expressions (`a < 3`)?
+> @arshajii: Yes, all comparison operators are included here.
 
 #### `CondExpr` (`a if c else b`)
 
@@ -123,6 +127,7 @@ Create with `new CondExpr(cond, ifTrue, ifFalse)`, where all arguments are `Expr
 Create with `new MatchExpr()`. Set matched value with `setValue(expr)` and add cases with `addCase(pattern, expr)`.
 
 > @inumanag: `pattern` and `expr` are expressions, arrays of expressions or what?
+> @arshajii: `pattern` is a `Pattern` instance (described below), and `expr` is just a single expression (e.g. `v` in the above example). You basically would call `addCase(...)` for each `case` clause in the code.
 
 #### `ConstructExpr` (`MyClass(x, y, z)`)
 
@@ -137,24 +142,28 @@ Create with `new OptExpr(expr)` where `expr` is the value to be put in the optio
 Create with `new DefaultExpr(type)`, where `type` is the type whose default value will be created.
 
 > @inumanag: ???
+> @arshajii: This was mainly for testing, but basically a `DefaultExpr` is just the "default" value of whatever type you pass to it (e.g. `0` for `Int`, `""` for `Str`, etc.). You probably don't need to worry about this though.
 
 #### `ArrayExpr` (`Int[10]`)
 
 Create with `new ArrayExpr(type, count)` where `type` is the array base type, and `count` is an expression indicating the number of array elements.
 
 > @inumanag: do you have array append? how to interpret `a = [1, 2, 3]`?
+> @arshajii: No, not currently. I was planning to create a `List` class once we finalize the syntax, and then we can have `[1,2,3]` create an instance of this class. This class would then have all the usual list methods, like append etc. For now it's probably best to ignore list/set/dict literals, then implement them once we create the underlying classes. It would be helpful to have some syntax for stack-based arrays (which is what we are using now) since we can use them to implement all the other data types.
 
 #### `CallExpr` (`f(x,y,z)`)
 
 Create with `new CallExpr(func, argsVec)`, where `func` is an expression representing the function to be called, and `argsVec` is a vector of argument expressions.
 
 > @inumanag: named arguments do not exist, I persume?
+> @arshajii: Not currently, but this should not be hard to implement.
 
 #### `GetElemExpr` (`t.foo`, `t.1`)
 
 Create with `new GetElemExpr(expr, name)`, where `expr` is the value whose member were extracting and `name` is the name of the member (`name` can also be a 1-based integer indicating the position of the field).
 
 > @inumanag: how about `f.a.b.c`? or `f[1].z`?
+> @arshajii: These would be chains of `GetElemExpr`s or `ArrayLookupExpr`. In your case, `GetElemExpr(GetElemExpr(GetElemExpr(f, a), b), c)` and `GetElemExpr(ArrayLookupExpr(f, 1), z)` respectively.
 
 #### `GetStaticElemExpr` (`MyClass.bar`)
 
@@ -177,12 +186,14 @@ Create with `new ArraySliceExpr(arr, from, to)`, where all arguments are express
 Create with `new RecordExpr(exprVec, nameVec)`, where `exprVec` is a vector of element expressions and `nameVec` is a string vector of element names. For unnamed elements, the corresponding entry of `nameVec` should be an empty string.
 
 > @inumanag: this is basically tuple? also you do dynamic lookup for types ala ocaml?
+> @arshajii: Not sure what OCaml does, but all types are resolved at compile-time, if that's what you mean. Yes this is a tuple or named tuple.
 
 #### `VarExpr` (`var a = 10 ... print a`)
 
 Create with `new VarExpr(var)` where `var` is a `Var` instance. Variable expressions are essentially variable lookups.
 
 > @inumanag: so `a + b + c` is basically `BinExpr(VarExpr(a), bop(+), BinExpr(VarExpr(b), bop(-), VarExpr(c))? you keep table internally?
+> @arshajii: Yes that's right (assuming you meant `a + b - c`). What table do you mean?
 
 #### `FuncExpr` (`def f(){} ... f(x)`)
 
@@ -219,6 +230,7 @@ Create with `new Assign(var, expr)` where `var` is the `Var` instance to be reas
 Create with `new AssignIndex(arr, idx, value)` where all arguments are expressions.
 
 > @inumanag: why this cannot be covered by `Assign` (same as below)?  How about `a[5].x[4] = 10`? also `a, b = 1, 2` is not supported (nor any kind of tuple unpacking?)
+> @arshajii: Because it's fundamentally different than an assignment, since it involves doing pointer dereferences and stuff like that. `a[5].x[4] = 10` is fine; in that case you'd have `arr = a[5].x`, `idx = 4` and `value = 10`. Currently don't support any tuple unpacking, but also should not be hard to implement (aside from the weird stuff from Python 3).
 
 #### `AssignMember` (`a.foo = 10`)
 

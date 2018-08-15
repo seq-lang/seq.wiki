@@ -140,6 +140,8 @@ Create with `new MatchExpr()`. Set matched value with `setValue(expr)` and add c
 
 > @inumanag: wait, this is a match _expression_? Can I just skip this one as we have match statement below?
 
+> @arshajii: Sure I’ll leave that up to you. We can always add it later if we want anyway. 
+
 #### `ConstructExpr` (`MyClass(x, y, z)`)
 
 Create with `new ConstructExpr(type, argsVec)`, where `type` is the type to be constructed and `argsVec` is a vector of argument expressions.
@@ -165,6 +167,8 @@ Create with `new ArrayExpr(type, count)` where `type` is the array base type, an
 > @arshajii: No, not currently. I was planning to create a `List` class once we finalize the syntax, and then we can have `[1,2,3]` create an instance of this class. This class would then have all the usual list methods, like append etc. For now it's probably best to ignore list/set/dict literals, then implement them once we create the underlying classes. It would be helpful to have some syntax for stack-based arrays (which is what we are using now) since we can use them to implement all the other data types.
 
 > @inumanag: so basically you only support empty uninitialized lists of $n$ elements and assignment of $i$-th element right now?
+
+> @arshajii: Yes that’s pretty much right. 
 
 #### `CallExpr` (`f(x,y,z)`)
 
@@ -207,6 +211,8 @@ Create with `new RecordExpr(exprVec, nameVec)`, where `exprVec` is a vector of e
 > @arshajii: Not sure what OCaml does, but all types are resolved at compile-time, if that's what you mean. Yes this is a tuple or named tuple.
 
 > @inumanag: `(name: "Bob", age: 42)` -- how do I know type? I currently do sth like `type Foo(bar of int); a = Foo(4)` (bar support will be added once we have named arguments).
+
+> @arshajii: The type would just be a str,int record. The name labels are just a convenience for accessing the fields. Is that what you meant?
 
 #### `VarExpr` (`var a = 10 ... print a`)
 

@@ -16,6 +16,8 @@ From this point onward, `using namespace seq` is assumed.
 
 > @inumanag: do you use new X() or just X() (e.g. should I do `return IntExpr(3)` or `return new IntExpr(3)`. How about types?
 
+> @arshajii: Everything is a pointer, so `new`. The type `get()` methods return a pointer and do some caching, so you don’t have to explicitly construct the type objects. 
+
 # Types
 
 Type objects are essentially independent of anything else in the codebase, and can generally be created very easily.

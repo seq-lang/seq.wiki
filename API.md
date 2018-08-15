@@ -92,6 +92,10 @@ Create with `types::GenericType::get()`; realize with `realize(type)`.
 
 > @arshajii: e.g. if I have `MyClass[T]`, `T` would be a `GenericType` instance. Then if I have `MyClass[Int]` I would call `T.realize(Int)`, i.e. it just sets the underlying type. We should discuss generics though since it also depends on cloning and whatnot.
 
+
+***
+
+
 # Expressions
 
 Unary and binary expressions take a `Op` parameter, indicating the operation (e.g. `+`, `-`, `*`, etc.). This can be obtained with the `uop(name)` and `bop(name)` functions. For example, `uop("-")` returns the unary `-` operator, and `bop("+")` returns the binary `+` operator.
@@ -114,7 +118,7 @@ Create with `new BoolExpr(b)` where `b` is a boolean value.
 
 Create with `new StrExpr(s)` where `s` is a string.
 
-#### `UOpExpr` (`-a`)
+#### ~~`UOpExpr` (`-a`)~~
 
 Create with `new UOpExpr(op, lhs)`, where `op` is the operation and `lhs` is the left hand side `Expr`.
 
@@ -126,11 +130,13 @@ Create with `new UOpExpr(op, lhs, rhs)`, where `op` is the operation and `lhs`/`
 
 > @arshajii: Yes, all comparison operators are included here.
 
+> @inumanag: how are pipes handled-- is it bop?
+
 #### `CondExpr` (`a if c else b`)
 
 Create with `new CondExpr(cond, ifTrue, ifFalse)`, where all arguments are `Expr`s.
 
-#### `MatchExpr` (`match v: case 1: "one", case 2: "two", case _: "other"`)
+#### ~~`MatchExpr` (`match v: case 1: "one", case 2: "two", case _: "other"`)~~
 
 Create with `new MatchExpr()`. Set matched value with `setValue(expr)` and add cases with `addCase(pattern, expr)`.
 
@@ -142,15 +148,15 @@ Create with `new MatchExpr()`. Set matched value with `setValue(expr)` and add c
 
 > @arshajii: Sure I’ll leave that up to you. We can always add it later if we want anyway. 
 
-#### `ConstructExpr` (`MyClass(x, y, z)`)
+#### ~~`ConstructExpr` (`MyClass(x, y, z)`)~~
 
 Create with `new ConstructExpr(type, argsVec)`, where `type` is the type to be constructed and `argsVec` is a vector of argument expressions.
 
-#### `OptExpr` (`Some(x)`)
+#### ~~`OptExpr` (`Some(x)`)~~
 
 Create with `new OptExpr(expr)` where `expr` is the value to be put in the optional.
 
-#### `DefaultExpr`
+#### ~~`DefaultExpr`~~
 
 Create with `new DefaultExpr(type)`, where `type` is the type whose default value will be created.
 
@@ -158,7 +164,7 @@ Create with `new DefaultExpr(type)`, where `type` is the type whose default valu
 
 > @arshajii: This was mainly for testing, but basically a `DefaultExpr` is just the "default" value of whatever type you pass to it (e.g. `0` for `Int`, `""` for `Str`, etc.). You probably don't need to worry about this though.
 
-#### `ArrayExpr` (`Int[10]`)
+#### ~~`ArrayExpr` (`Int[10]`)~~
 
 Create with `new ArrayExpr(type, count)` where `type` is the array base type, and `count` is an expression indicating the number of array elements.
 
@@ -186,11 +192,11 @@ Create with `new GetElemExpr(expr, name)`, where `expr` is the value whose membe
 
 > @arshajii: These would be chains of `GetElemExpr`s or `ArrayLookupExpr`. In your case, `GetElemExpr(GetElemExpr(GetElemExpr(f, a), b), c)` and `GetElemExpr(ArrayLookupExpr(f, 1), z)` respectively.
 
-#### `GetStaticElemExpr` (`MyClass.bar`)
+#### ~~`GetStaticElemExpr` (`MyClass.bar`)~~
 
 Create with `new GetStaticElemExpr(type, name)`, where `type` is the type whose static member were extracting and `name` is the name of the member.
 
-#### `MethodExpr` (`t.bar(42)`)
+#### ~~`MethodExpr` (`t.bar(42)`)~~
 
 Create with `new MethodExpr(expr, method)`, where `expr` is an expression and `method` is a `BaseFunc` representing the method. This constructs a method object (struct of value and function). Generally, `GetElemExpr` can be used instead of `MethodExpr`; the latter us useful mostly when dealing with generic methods, where the method must be type-instantiated and hence an explicit reference to the `BaseFunc` object is needed.
 
@@ -225,6 +231,8 @@ Create with `new VarExpr(var)` where `var` is a `Var` instance. Variable express
 #### `FuncExpr` (`def f(){} ... f(x)`)
 
 Create with `new FuncExpr(func)` where `func` is a `BaseFunc` instance. Function expressions are essentially function lookups, similar to variable expressions.
+
+> @inumanag: what is the difference between CallExpr and FuncExpr? Why is FuncExpr different that VarExpr (if func are first class objects)?
 
 # Statements
 

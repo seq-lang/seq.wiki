@@ -14,6 +14,8 @@ There are several base classes that make up most of the code generation:
 
 From this point onward, `using namespace seq` is assumed.
 
+> @inumanag: do you use new X() or just X() (e.g. should I do `return IntExpr(3)` or `return new IntExpr(3)`. How about types?
+
 # Types
 
 Type objects are essentially independent of anything else in the codebase, and can generally be created very easily.
@@ -134,6 +136,8 @@ Create with `new MatchExpr()`. Set matched value with `setValue(expr)` and add c
 
 > @arshajii: `pattern` is a `Pattern` instance (described below), and `expr` is just a single expression (e.g. `v` in the above example). You basically would call `addCase(...)` for each `case` clause in the code.
 
+> @inumanag: wait, this is a match _expression_? Can I just skip this one as we have match statement below?
+
 #### `ConstructExpr` (`MyClass(x, y, z)`)
 
 Create with `new ConstructExpr(type, argsVec)`, where `type` is the type to be constructed and `argsVec` is a vector of argument expressions.
@@ -157,6 +161,8 @@ Create with `new ArrayExpr(type, count)` where `type` is the array base type, an
 > @inumanag: do you have array append? how to interpret `a = [1, 2, 3]`?
 
 > @arshajii: No, not currently. I was planning to create a `List` class once we finalize the syntax, and then we can have `[1,2,3]` create an instance of this class. This class would then have all the usual list methods, like append etc. For now it's probably best to ignore list/set/dict literals, then implement them once we create the underlying classes. It would be helpful to have some syntax for stack-based arrays (which is what we are using now) since we can use them to implement all the other data types.
+
+> @inumanag: so basically you only support empty uninitialized lists of $n$ elements and assignment of $i$-th element right now?
 
 #### `CallExpr` (`f(x,y,z)`)
 
@@ -198,13 +204,15 @@ Create with `new RecordExpr(exprVec, nameVec)`, where `exprVec` is a vector of e
 
 > @arshajii: Not sure what OCaml does, but all types are resolved at compile-time, if that's what you mean. Yes this is a tuple or named tuple.
 
+> @inumanag: `(name: "Bob", age: 42)` -- how do I know type? I currently do sth like `type Foo(bar of int); a = Foo(4)` (bar support will be added once we have named arguments).
+
 #### `VarExpr` (`var a = 10 ... print a`)
 
 Create with `new VarExpr(var)` where `var` is a `Var` instance. Variable expressions are essentially variable lookups.
 
-> @inumanag: so `a + b + c` is basically `BinExpr(VarExpr(a), bop(+), BinExpr(VarExpr(b), bop(-), VarExpr(c))? you keep table internally?
+> @inumanag: so `a + b - c` is basically `BinExpr(VarExpr(a), bop(+), BinExpr(VarExpr(b), bop(-), VarExpr(c))? 
 
-> @arshajii: Yes that's right (assuming you meant `a + b - c`). What table do you mean?
+> @arshajii: Yes that's right (assuming you meant `a + b - c`). 
 
 #### `FuncExpr` (`def f(){} ... f(x)`)
 

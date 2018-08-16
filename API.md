@@ -334,6 +334,8 @@ Create with `new Func()`. Then:
 
 > @inumanag: can I make this function generator later on? same for type... ?
 
+> @arshajii: As long as you do it before 1) code generation and 2) determining the function type (since "function" and "generator function" are different types) it will be fine. This might be tricky to do for recursive functions though...
+
 Additionally:
 
   - `getBlock()` returns the block representing the function's scope.

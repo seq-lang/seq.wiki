@@ -228,7 +228,7 @@ Create with `new VarExpr(var)` where `var` is a `Var` instance. Variable express
 
 > @arshajii: Yes that's right (assuming you meant `a + b - c`). 
 
-#### `FuncExpr` (`def f(){} ... f(x)`)
+#### ~~`FuncExpr` (`def f(){} ... f(x)`)~~
 
 Create with `new FuncExpr(func)` where `func` is a `BaseFunc` instance. Function expressions are essentially function lookups, similar to variable expressions.
 
@@ -268,7 +268,7 @@ Create with `new AssignIndex(arr, idx, value)` where all arguments are expressio
 
 > @arshajii: Because it's fundamentally different than an assignment, since it involves doing pointer dereferences and stuff like that. `a[5].x[4] = 10` is fine; in that case you'd have `arr = a[5].x`, `idx = 4` and `value = 10`. Currently don't support any tuple unpacking, but also should not be hard to implement (aside from the weird stuff from Python 3).
 
-#### `AssignMember` (`a.foo = 10`)
+#### ~~`AssignMember` (`a.foo = 10`)~~
 
 Create with `new AssignMember(expr, name, value)` where `expr` is the value whose member we're assigning, `name` is the string name of the member, and value is the expression we're assigning to it.
 
@@ -278,7 +278,7 @@ Create with `new If()`. Then:
   - `addCond(expr)` adds a condition (i.e. `if cond` or `elif cond`) and returns a `Block` corresponding to that branch's scope. Inner statements can then be added to this block.
   - `addElse()` adds an `else` clause and returns a `Block` corresponding to that branch's scope. Inner statements can then be added to this block.
 
-#### `Match` (`match v: case 42 {...} case 43...100 {...} case _ {...}`)
+#### ~~`Match` (`match v: case 42 {...} case 43...100 {...} case _ {...}`)~~
 
 Create with `new Match()`. Then:
   - `setValue(expr)` sets the value being matched.
@@ -314,6 +314,8 @@ Create with `new Continue()`.
 
 Create with `new SeqModule()`. Contains a `Block` of statements (exposed via `getBlock()`) and a `Var` of its arguments (string array; exposed via `getArgVar()`).
 
+> @inumanag: what are its arguments?
+
 #### `Func`
 
 Create with `new Func()`. Then:
@@ -323,6 +325,8 @@ Create with `new Func()`. Then:
   - `setName(name)` sets the name of the function to the string `name`.
   - `setArgNames(argNames)` sets the argument names of the function, where `argNames` is a vector of strings.
   - `setGen()` marks this function to be a generator.
+
+> @inumanag: can I make this function generator later on? same for type... ?
 
 Additionally:
 

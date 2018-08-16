@@ -132,7 +132,7 @@ Create with `new UOpExpr(op, lhs, rhs)`, where `op` is the operation and `lhs`/`
 
 > @inumanag: how are pipes handled-- is it bop?
 
-> @inumanag: I actually got rid of pipes in the latest version. Let's think about how to implement them and what they mean semantically; they may be able to be implemented as a bop but not 100% sure yet.
+> @arshajii: I actually got rid of pipes in the latest version. Let's think about how to implement them and what they mean semantically; they may be able to be implemented as a bop but not 100% sure yet.
 
 #### `CondExpr` (`a if c else b`)
 

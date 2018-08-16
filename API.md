@@ -236,6 +236,8 @@ Create with `new FuncExpr(func)` where `func` is a `BaseFunc` instance. Function
 
 > @inumanag: what is the difference between CallExpr and FuncExpr? Why is FuncExpr different that VarExpr (if func are first class objects)?
 
+> @arshajii: CallExpr is an actual call, but FuncExpr is a function reference (e.g. `f` itself). You could implement it with VarExpr, but then you'd have to do an explicit load/store of the function pointer, which is fine but I just found separating them to be easiest. Also it's way more convenient for generics, since you can quickly check if something like `f[Int]` is valid since you know immediately if `f` refers to a function.
+
 # Statements
 
 #### `Print` (`print "hello world"`)

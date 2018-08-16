@@ -320,6 +320,8 @@ Create with `new SeqModule()`. Contains a `Block` of statements (exposed via `ge
 
 > @inumanag: what are its arguments?
 
+> @arshajii: No arguments when constructing; execute with `seqModule.execute(argsVec, debug)` where `argsVec` is a string vector of arguments and `debug` (default: `false`) is a debug flag indicating whether optimizations will be performed (and `debug=true` prints the IR).
+
 #### `Func`
 
 Create with `new Func()`. Then:

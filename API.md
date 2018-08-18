@@ -332,9 +332,12 @@ Create with `new Func()`. Then:
   - `setArgNames(argNames)` sets the argument names of the function, where `argNames` is a vector of strings.
   - `setGen()` marks this function to be a generator.
 
-> @inumanag: can I make this function generator later on? same for type... ?
-
-> @arshajii: As long as you do it before 1) code generation and 2) determining the function type (since "function" and "generator function" are different types) it will be fine. This might be tricky to do for recursive functions though...
+> @inumanag: Few questions:
+>  - what are argNames?  i.e. for def f(x: int, y: str), I do setIns(TypeInt, TypeStr), but argNames are... x and y? they are stored internally later on?
+>  - during the func generation (before executeModule), can I add setOut later on (on finding return statement) and setGen (on finding yield)?
+>  - for generics, I guess if I have def f(x), x will have GenericType yada yada. Return might also be generic (e.g. setOut Generic later on). Few questions: 
+>       - if I do y: int ... z = x + y, will getType (z) be generic (i.e. do you check types internally)?
+>       - once I have generic Func *f in the table, and I call it with CallExpr (say CallExpr (Func f, Int i)), how do I cast generictype to int?
 
 Additionally:
 

@@ -340,6 +340,12 @@ Create with `new Func()`. Then:
 >       - if I do y: int ... z = x + y, will getType (z) be generic (i.e. do you check types internally)?
 >       - once I have generic Func *f in the table, and I call it with CallExpr (say CallExpr (Func f, Int i)), how do I cast generictype to int?
 
+> @arshajii:
+> - No it isn't -- you can think of a `Func` as analogous to a `Var`, i.e. you bind it to some symbol.
+> - `argNames` would be `x` and `y`, yes.
+> - You should be able to do that, yes.
+> - Let's talk about generics -- I already implemented automatic type parameter deduction, so you may not need to do anything on your end.
+
 Additionally:
 
   - `getBlock()` returns the block representing the function's scope.

@@ -333,6 +333,7 @@ Create with `new Func()`. Then:
   - `setGen()` marks this function to be a generator.
 
 > @inumanag: Few questions:
+>  - is Func inheriting Stmt?
 >  - what are argNames?  i.e. for def f(x: int, y: str), I do setIns(TypeInt, TypeStr), but argNames are... x and y? they are stored internally later on?
 >  - during the func generation (before executeModule), can I add setOut later on (on finding return statement) and setGen (on finding yield)?
 >  - for generics, I guess if I have def f(x), x will have GenericType yada yada. Return might also be generic (e.g. setOut Generic later on). Few questions: 

@@ -415,10 +415,10 @@ Create with `new GuardedPattern(pattern, expr)` where `pattern` is the pattern t
 Generics are implemented through the `Generic` base class, which provides an interface for creating and realizing generic objects. `Func` and `types::RefType` both inherit from `Generic`. The central components of the API are:
 
   - `addGenerics(count)`: Set the number of generic type parameters to the integer `count`.
-  - `getGeneric(idx)`: Get the `idx`th (0-based) generic type. Note that a "generic type" is a subclass of `types::Type`, and just acts as a wrapper for some unknown type to be determined later. `getGeneric()` should be used to add generic types to the symbol table if they are explicitly named.
+  - `getGeneric(idx)`: Get the `idx`th (0-based) generic type. Note that a "generic type" (specifically, `types::GenericType`) is a subclass of `types::Type`, and just acts as a wrapper for some unknown type to be determined later. `getGeneric()` should be used to add generic types to the symbol table if they are explicitly named.
   - `numGenerics()`: Returns the number of generic type parameters as set by `addGenerics()`.
 
-Additionally, both `Func` and `types::RefType` have a `realize(typeVec)` method (where `typeVec` is a vector of types) for type-instantiating the generic object. Note that type parameter deduction is also implemented, so in many cases no explicit types need to be specified when operating on a generic object.
+Additionally, both `Func` and `types::RefType` have a `realize(typeVec)` method (where `typeVec` is a vector of types) for type-instantiating the generic object. Note that type parameter deduction is also implemented, so in many cases no explicit types need to be specified when operating on a generic object. Lastly, `types::GenericType` has a `setName(name)` method (where `name` is a string) that is helpful for error messages.
 
 Example:
 
@@ -426,6 +426,7 @@ Example:
 def f[T](x: T, y: T) -> T:
 # f = new Func()
 # f.addGenerics(1)
+# f.getGeneric(0).setName("T")
 # symbols.add("T", f.getGeneric(0))
   return x + y
 

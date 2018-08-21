@@ -424,6 +424,7 @@ Example:
 
 ```python
 def f[T](x: T, y: T) -> T:
+# f = new Func()
 # f.addGenerics(1)
 # symbols.add("T", f.getGeneric(0))
   return x + y

@@ -426,7 +426,7 @@ Example:
 def f[T](x: T, y: T) -> T:
 # f = new Func()
 # f.addGenerics(1)
-# f.getGeneric(0).setName("T")
+# f.getGeneric(0).setName("T")  --  only for helpful error messages
 # symbols.add("T", f.getGeneric(0))
   return x + y
 

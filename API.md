@@ -435,6 +435,15 @@ print f[Float](4.5, 5.4)  # Call(f.realize(Float), {4.5, 5.4})
 print f(4, 5)             # Call(f, {4, 5})  --  automatically deduce T=Int
 ```
 
+# Classes
+
+Classes are implemented via `types::RefType`. The interface is as follows (aside from the generics-related interface described above):
+
+  - `types::RefType::get(name)`: Create a new reference type with name given by the string `name`.
+  - `addMethod(name, func)`: Add the method `func` (a `BaseFunc` instance) to the reference type, with name `name` (string).
+  - `setContents(recordType)`: Set the contents of the class to be those of `recordType` (a `types::RecordType` instance). This record type should contain both the member types and names (see the `types::RecordType` section above).
+  - `setDone()`: This indicates that the class is done being constructed, and should always be called at the end of building a `types::RefType` instance (i.e. after `setContents()` and all `addMethods()` calls).
+
 # Important Notes
 
   - Notice that symbols must be completely managed by the parser. These classes return `Var` instances representing variables (e.g. from assignment, iteration variables, etc.), but the parser is responsible for maintaining a symbol table associating names to these variables, managing scopes, etc.

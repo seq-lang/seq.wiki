@@ -410,6 +410,29 @@ Create with `new OrPattern(patternVec)`, where `patternVec` is the vector of pat
 
 Create with `new GuardedPattern(pattern, expr)` where `pattern` is the pattern to match against and `expr` is the condition to check once the pattern is matched.
 
+# Generics
+
+Generics are implemented through the `Generic` base class, which provides an interface for creating and realizing generic objects. `Func` and `types::RefType` both inherit from `Generic`. The central components of the API are:
+
+  - `addGenerics(count)`: Set the number of generic type parameters to the integer `count`.
+  - `getGeneric(idx)`: Get the `idx`th (0-based) generic type. Note that a "generic type" is a subclass of `types::Type`, and just acts as a wrapper for some unknown type to be determined later. `getGeneric()` should be used to add generic types to the symbol table if they are explicitly named.
+  - `numGenerics()`: Returns the number of generic type parameters as set by `addGenerics()`.
+
+Additionally, both `Func` and `types::RefType` have a `realize(typeVec)` method (where `typeVec` is a vector of types) for type-instantiating the generic object. Note that type parameter deduction is also implemented, so in many cases no explicit types need to be specified when operating on a generic object.
+
+Example:
+
+```python
+def f[T](x: T, y: T) -> T:
+# f.addGenerics(1)
+# symbols.add("T", f.getGeneric(0))
+  return x + y
+
+print f[Int](4, 5)        # Call(f.realize(Int), {4, 5})
+print f[Float](4.5, 5.4)  # Call(f.realize(Float), {4.5, 5.4})
+print f(4, 5)             # Call(f, {4, 5})  --  automatically deduce T=Int
+```
+
 # Important Notes
 
   - Notice that symbols must be completely managed by the parser. These classes return `Var` instances representing variables (e.g. from assignment, iteration variables, etc.), but the parser is responsible for maintaining a symbol table associating names to these variables, managing scopes, etc.

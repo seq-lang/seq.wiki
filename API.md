@@ -150,7 +150,7 @@ Create with `new MatchExpr()`. Set matched value with `setValue(expr)` and add c
 
 > @arshajii: Sure I’ll leave that up to you. We can always add it later if we want anyway. 
 
-#### ~~`ConstructExpr` (`MyClass(x, y, z)`)~~
+#### `ConstructExpr` (`MyClass(x, y, z)`)
 
 Create with `new ConstructExpr(type, argsVec)`, where `type` is the type to be constructed and `argsVec` is a vector of argument expressions.
 
@@ -162,11 +162,9 @@ Create with `new OptExpr(expr)` where `expr` is the value to be put in the optio
 
 Create with `new DefaultExpr(type)`, where `type` is the type whose default value will be created.
 
-> @inumanag: ???
-
 > @arshajii: This was mainly for testing, but basically a `DefaultExpr` is just the "default" value of whatever type you pass to it (e.g. `0` for `Int`, `""` for `Str`, etc.). You probably don't need to worry about this though.
 
-#### ~~`ArrayExpr` (`Int[10]`)~~
+#### `ArrayExpr` (`Int[10]`)
 
 Create with `new ArrayExpr(type, count)` where `type` is the array base type, and `count` is an expression indicating the number of array elements.
 
@@ -230,7 +228,7 @@ Create with `new VarExpr(var)` where `var` is a `Var` instance. Variable express
 
 > @arshajii: Yes that's right (assuming you meant `a + b - c`). 
 
-#### ~~`FuncExpr` (`def f(){} ... f(x)`)~~
+#### `FuncExpr` (`def f(){} ... f(x)`)
 
 Create with `new FuncExpr(func)` where `func` is a `BaseFunc` instance. Function expressions are essentially function lookups, similar to variable expressions.
 
@@ -272,7 +270,7 @@ Create with `new AssignIndex(arr, idx, value)` where all arguments are expressio
 
 > @arshajii: Because it's fundamentally different than an assignment, since it involves doing pointer dereferences and stuff like that. `a[5].x[4] = 10` is fine; in that case you'd have `arr = a[5].x`, `idx = 4` and `value = 10`. Currently don't support any tuple unpacking, but also should not be hard to implement (aside from the weird stuff from Python 3).
 
-#### ~~`AssignMember` (`a.foo = 10`)~~
+#### `AssignMember` (`a.foo = 10`)
 
 Create with `new AssignMember(expr, name, value)` where `expr` is the value whose member we're assigning, `name` is the string name of the member, and value is the expression we're assigning to it.
 

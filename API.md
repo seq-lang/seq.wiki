@@ -258,6 +258,10 @@ Typical use case (pseudocode):
     currentBlock.add(s)
     symbols.add("a", s.getVar())
 
+#### `FuncStmt` (`def f(x): return x + 1`)
+
+Create with `new FuncStmt(func)`, where `func` is a `Func` object. This does not do any code generation, but is needed for resolving types in the correct order. A `FuncStmt` should be created for each function that gets parsed (aside from class methods, for which it is not necessary).
+
 #### `Assign` (`a = 10`)
 
 Create with `new Assign(var, expr)` where `var` is the `Var` instance to be reassigned and `expr` is the value to be assigned to it.
@@ -328,7 +332,10 @@ Create with `new Func()`. Then:
   - `setOut(outType)` sets the output type of the function.
   - `setName(name)` sets the name of the function to the string `name`.
   - `setArgNames(argNames)` sets the argument names of the function, where `argNames` is a vector of strings.
-  - `setGen()` marks this function to be a generator.
+  - `sawReturn(ret)` should be called each time an internal return statement is reached, where `ret` is a `Return` object.
+  - `sawYield(yield)` should be called each time an internal yield statement is reached, where `yield` is a `Yield` object.
+
+Note that a `FuncStmt` object (above) should be created after a function statement is successfully parsed.
 
 > @inumanag: Few questions:
 >  - is Func inheriting Stmt?

@@ -184,6 +184,10 @@ Create with `new CallExpr(func, argsVec)`, where `func` is an expression represe
 
 > @arshajii: Not currently, but this should not be hard to implement.
 
+#### `PartialCallExpr` (`f(42, _)`)
+
+Create with `new PartialCallExpr(func, argsVec)`, where `func` is an expression representing the function to be called, and `argsVec` is a vector of argument expressions. Entries corresponding to undetermined parameters in `argsVec` should be null. For example, `f(1, 2, _)` (where `_` represents an unspecified parameter) would become `PartialCallExpr(f, {1, 2, null})`.
+
 #### `GetElemExpr` (`t.foo`, `t.1`)
 
 Create with `new GetElemExpr(expr, name)`, where `expr` is the value whose member were extracting and `name` is the name of the member (`name` can also be a 1-based integer indicating the position of the field).

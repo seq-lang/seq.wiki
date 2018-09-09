@@ -240,6 +240,10 @@ Create with `new FuncExpr(func)` where `func` is a `BaseFunc` instance. Function
 
 > @arshajii: CallExpr is an actual call, but FuncExpr is a function reference (e.g. `f` itself). You could implement it with VarExpr, but then you'd have to do an explicit load/store of the function pointer, which is fine but I just found separating them to be easiest. Also it's way more convenient for generics, since you can quickly check if something like `f[Int]` is valid since you know immediately if `f` refers to a function.
 
+#### `PipeExpr` (`x |> f |> g |> h`)
+
+Create with `new PipeExpr(exprVec)` where `exprVec` is a vector of expressions (e.g. `{x, f, g, h}` in the example above). Note that the type of the expression is void if any except the last stage returns a generator (since it is possible for those generators to yield nothing). Otherwise, the output type is just the output type of the resulting function calls (e.g. type of `h(g(f(x)))` in the example).
+
 # Statements
 
 #### `Print` (`print "hello world"`)

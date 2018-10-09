@@ -84,6 +84,10 @@ Create with `types::RefType::get(name)`, where `name` (string) is the name of th
 
 Create with `types::OptionalType::get(optType)`, where `optType` is the type of the underlying optional value.
 
+#### `PtrType`
+
+Create with `types::PtrType::get(baseType)`, where `baseType` is the type of the object being pointed to.
+
 #### `GenericType`
 
 Create with `types::GenericType::get()`; realize with `realize(type)`.
@@ -344,6 +348,8 @@ Create with `new Func()`. Then:
   - `sawYield(yield)` should be called each time an internal yield statement is reached, where `yield` is a `Yield` object.
 
 Note that a `FuncStmt` object (above) should be created after a function statement is successfully parsed.
+
+**External functions:** If a function is external, it can be marked as such with `setExternal()`. In this case, the function's input/output types should be fully specified and it should have no body.
 
 > @inumanag: Few questions:
 >  - is Func inheriting Stmt?

@@ -38,6 +38,10 @@ Create with `types::FloatType::get()`.
 
 Create with `types::BoolType::get()`.
 
+#### `ByteType`
+
+Create with `types::ByteType::get()`.
+
 #### `StrType`
 
 Create with `types::StrType::get()`.

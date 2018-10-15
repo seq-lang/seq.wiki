@@ -467,6 +467,46 @@ Classes are implemented via `types::RefType`. The interface is as follows (aside
   - `setContents(recordType)`: Set the contents of the class to be those of `recordType` (a `types::RecordType` instance). This record type should contain both the member types and names (see the `types::RecordType` section above).
   - `setDone()`: This indicates that the class is done being constructed, and should always be called at the end of building a `types::RefType` instance (i.e. after `setContents()` and all `addMethods()` calls).
 
+# Magic Methods
+
+Several of Python's magic methods are supported for overloading operators:
+
+### General
+
+- `__new__`: Allocate an object, if necessary. This is NOT overridable.
+- `__init__(self, ...)`: Initialize an object.
+- `__del__(self)`: Called by GC before deleting an object.
+- `__print__(self)`: Print object
+- `__hash__(self)`: Hash object (TODO)
+
+### Arithmetic
+
+- `__pos__(self)`: `+self`
+- `__neg__(self)`: `-self`
+- `__invert__(self)`: `~self`
+- `__bool__(self)`: `bool(self)`
+- `__abs__(self)`: `abs(self)` (TODO)
+- `__add__(self, n)`: `self + n`
+- `__sub__(self, n)`: `self - n`
+- `__mul__(self, n)`: `self * n`
+- `__div__(self, n)`: `self / n`
+- `__mod__(self, n)`: `self % n`
+- `__pow__(self, n)`: `self ** n` (TODO)
+- `__lshift__(self, n)`: `self << n`
+- `__rshift__(self, n)`: `self >> n`
+- `__and__(self, n)`: `self & n`
+- `__or__(self, n)`: `self | n`
+- `__xor__(self, n)`: `self ^ n`
+
+### Array Indexing
+
+- `__len__(self)`: `len(self)`
+- `__getitem__(self, n)`: `self[n]`
+- `__setitem__(self, n, x)`: `self[n] = x`
+- `__delitem__(self, n)`: `del self[n]`
+- `__contains__(self, x)`: `x in self`
+- `__iter__(self)`: `iter(self)`
+
 # Important Notes
 
   - Notice that symbols must be completely managed by the parser. These classes return `Var` instances representing variables (e.g. from assignment, iteration variables, etc.), but the parser is responsible for maintaining a symbol table associating names to these variables, managing scopes, etc.

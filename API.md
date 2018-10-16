@@ -506,6 +506,10 @@ Several of Python's magic methods are supported for overloading operators:
 - `__delitem__(self, n)`: `del self[n]`
 - `__contains__(self, x)`: `x in self`
 - `__iter__(self)`: `iter(self)`
+- `__slice__(self, m, n)`: `self[m:n]`
+- `__slice_left__(self, n)`: `self[:n]`
+- `__slice_right__(self, n)`: `self[n:]`
+- `__copy__(self)`: `self[:]`
 
 # Important Notes
 

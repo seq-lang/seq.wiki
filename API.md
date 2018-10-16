@@ -473,7 +473,7 @@ Several of Python's magic methods are supported for overloading operators:
 
 ### General
 
-- `__new__`: Allocate an object, if necessary. This is NOT overridable.
+- `__new__()`: Allocate an object, if necessary. This is NOT overridable.
 - `__init__(self, ...)`: Initialize an object.
 - `__del__(self)`: Called by GC before deleting an object.
 - `__print__(self)`: Print object

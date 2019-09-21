@@ -12,9 +12,9 @@ The purpose of this page is to document ongoing concerns, comments, ideas and qu
   foo[int]()
   ```
 
-- Getter/setter field access (e.g. `x.foo` vs `x.get_foo`)
+- ~~Getter/setter field access (e.g. `x.foo` vs `x.get_foo`)~~
 
-  Implement `@property`?
+  ~~Implement `@property`?~~ **(DONE)**
 
 # Future directions
 

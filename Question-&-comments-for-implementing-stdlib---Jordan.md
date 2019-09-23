@@ -6,10 +6,17 @@
 
 - **startswith(), endswith()**: This only deals with strings for now, not tuples like python
 
-- **translate()**: `None` is not supported in the dictionary table giving an error: "inconsistent dict value types 'str' and 'None'"
+- **dict[K, V]()**: `None` is not supported in the dictionary table giving an error: "inconsistent dict value types 'str' and 'None'"
     
     eg: `str.translate({'w': 'g', 'y': 'f', 'u': None})` 
 
     I have left `None` out for now, but will need to be fixed in the future.
+
+    As well,  when using bytes objects in the dictionary the error: ```cannot find method '__contains__' for type 'dict[int,int]' with specified argument types (byte)``` is given even when the dictionary was not explicitly declared because it was being passed as an argument.
+
+    eg: `def translate(self: str, table) -> str:` in one file
+
+    `print 'I yor ge'.translate({'ord(g)': 'ord(w)', 'ord(y)': 'ord(f)'}) == 'I for we'` in another file gives the error described above
+
 
 - **List()**: Am unable to create a string using `li = list(str)` instead `li = list(iter(str))` is used

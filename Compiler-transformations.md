@@ -113,6 +113,7 @@ a[expr] = b := a.__setitem__(expr, b)
 del a[expr] := a.__delitem__(expr)
 ```
 > @arshajii: Anything called on `del var`?
+> **see below!**
 
 - [x] prints
 ```py

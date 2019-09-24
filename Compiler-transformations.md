@@ -240,7 +240,7 @@ s1 := s2
 s1 :=
   x = [a for a in v]
 s2 :=
-  x = list[typeof(a))]
+  x = list[typeof(a))]()
   for a in v.__iter__():
     x.append(a)
 ```

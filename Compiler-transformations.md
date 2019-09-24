@@ -173,7 +173,7 @@ If a method `foo` of some type is annotated with `@property`, accessing it via `
 
 - [ ] partial calls
 
-If a function is called with too few arguments, the result is a partial call. For example, a function `f(x, y)` called as `f(10)` becomes a new function `g(x) == `f(x, 10)`. This is used extensively in pipelines.
+If a function is called with too few arguments, the result is a partial call. For example, a function `f(x, y)` called as `f(10)` becomes a new function `g(x) == f(x, 10)`. This is used extensively in pipelines. Type parameter deduction must also work here.
 
 - [ ] pipes
 

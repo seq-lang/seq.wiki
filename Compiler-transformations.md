@@ -249,6 +249,10 @@ For sets, it'd be `x.add(a)`. For dicts, it'd be `x[key] = value`.
 
 **One exception:** in a single-level list comprehension where the iterator supports `__len__`, the empty list is created with this length as a constructor argument.
 
+- [ ] `is`
+
+Both sides of `is` must be of the same `class` type.
+
 - [ ] pipes
 
 There are two kinds of pipelines: those that can be used as expressions and those that cannot. If a pipeline contains a generator (i.e. a stage that emits multiple values), it cannot be used as an expression (or, equivalently, its type is void).

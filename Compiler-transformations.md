@@ -219,6 +219,16 @@ s2 :=
     stmts
 ```
 
+- [ ] Conditional expression
+
+```py
+s1 := s2
+s1 :=
+  a if b else c
+s2 :=
+  a if b.__bool__() else c
+```
+
 - [ ] `throw`
 
 Can only `throw` class instances for which the first member is of type `str`.

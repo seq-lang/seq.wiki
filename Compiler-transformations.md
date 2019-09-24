@@ -1,0 +1,166 @@
+The list of current compiler transformations:
+
+## OCaml side #hindley-milner
+   
+- [ ] magic wrapping:
+```py
+cond := cond.__bool__() # Booleans
+IN 
+if cond 
+while cond
+case pattern if cond
+cond or cond
+cond and cond
+
+uop a := a.__uop__() # Unary operators
+
+a op b := a.__op__(b) OR b.__rop__(a)  # Binary operators
+
+a op= b := a.__iop__(b) # In-place operators
+
+str(a) := a.__str__() # Constructor
+
+int(a) := a.__int__() # Constructor
+
+bool(a) := a.__bool__() # Constructor
+
+const1 := const2
+const1 := 
+  a = cls(p)
+const2:
+  a = cls.__new__() 
+  a.__init__(p)
+```
+
+- [ ] unpacking (TODO)
+
+- [ ] type sugar
+```py
+k'ACGT' := Kmer[length](s'ACGT')
+```
+
+- [ ] `str.join` optimization
+```py
+j1 := str.cati_ext(gen)
+j1 :=
+  ''.join([gen])
+  OR
+  ''.join(gen)
+  OR
+  str.join("", [gen])
+  OR
+  str.join("", gen)
+```
+
+
+- [ ] indices:
+```py
+a[i:j] := a.__slice__(i, j)
+a[:j] := a.__slice_left__(j)
+a[i:] := a.__slice_right__(j)
+a[i, j] := a[tuple(i, j)]
+a[expr] := a.__getitem__(expr)
+
+tuple.__getitem__(const_i) := LLVM tuple_get(const_i) # optimize __getitem__ on tuples
+# TODO: step
+```
+
+- [ ] comprehensions:
+```py
+[a for b ... in c] := c2
+c2 :=
+  _cph = list()
+  for b ... in c: # this will get further transformed via for transformation
+    _cph.append(a)
+  _cph
+
+{a for b ... in c} := c2
+c2 :=
+  _cph = set()
+  for b ... in c: # this will get further transformed via for transformation
+    _cph.insert(a)
+  _cph
+
+{a: v for b ... in c} := c2
+c2 :=
+  _cph = dict()
+  for b ... in c: # this will get further transformed via for transformation
+    _cph.insert(a, v)
+  _cph
+
+(a for b ... in c) := c2 # generators
+c2 :=
+  def _anon():
+    for b ... in c: # this will get further transformed via for transformation
+      yield a
+  _anon
+```
+
+- [ ] assignments:
+```py
+a[expr] = b := a.__setitem__(expr, b)
+```
+
+- [ ] deletions:
+```py
+del a[expr] := a.__delitem__(expr)
+```
+> @arshajii: Anything called on `del var`?
+
+- [ ] prints
+```py
+print s := print s.__str__()
+```
+
+- [ ] for loops:
+```py
+f1 := f2
+f1 :=
+  for i, j ... in it:
+    stmts
+f2 :=
+  for _unroll in it.__iter__():
+    i = _unroll[0]
+    j = _unroll[1] ...
+    stmts
+```
+
+- [ ] class creation:
+```py
+cls1 := cls2 
+cls1 := 
+  class X:
+    (t1: T)+
+cls2 :=
+  class X:
+    (t1: T)+ # := PARAMS
+    def __init__(self, PARAMS):
+      self.param = param # ∀ param ∈ PARAMS
+```
+
+- [ ] `with`
+```py
+w1 := w2
+w1 :=
+  with a = b, c:
+    stmts
+w2 :=
+  if True:
+    a = b
+    a.__enter__()
+    try:
+      _tmp = c
+      _tmp.__enter__()
+      try:
+        stmts 
+      finally: 
+        _tmp.__exit__()
+    finally: 
+      a.__exit__()
+```
+
+## C++ side
+
+- [ ] prefetch
+
+

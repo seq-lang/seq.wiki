@@ -169,14 +169,30 @@ w2 :=
 
 ## C++ side
 
+- [ ] `if`
+
+```py
+s1 := s2
+s1 :=
+  if a:
+    stmts1
+  elif b:
+    stmts2
+s2 :=
+  if a.__bool__():
+    stmts1
+  elif b.__bool__():
+    stmts2
+```
+
 - [ ] `for`
 
 ```py
-l1 := l2
-l1 :=
+s1 := s2
+s1 :=
   for a in v:
     stmts
-l2 :=
+s2 :=
   for a in v.__iter__():
     stmts
 ```

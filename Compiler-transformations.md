@@ -167,6 +167,23 @@ w2 :=
 
 ## C++ side
 
-- [ ] prefetch
+- [ ] `@property`
+
+If a method `foo` of some type is annotated with `@property`, accessing it via `x.foo` is an implicit call (i.e. `x.foo()` if `foo` were not annotated with `@property`).
+
+- [ ] partial calls
+
+If a function is called with too few arguments, the result is a partial call. For example, a function `f(x, y)` called as `f(10)` becomes a new function `g(x) == `f(x, 10)`. This is used extensively in pipelines.
 
 - [ ] pipes
+
+There are two kinds of pipelines: those that can be used as expressions and those that cannot. If a pipeline contains a generator (i.e. a stage that emits multiple values), it cannot be used as an expression (or, equivalently, its type is void).
+
+The transformation rule for `a |> b` is:
+
+- If `a` is a plain function: `b(a)`
+- If `a` is a generator: `for x in a: x |> b`
+
+- [ ] prefetch
+
+TODO: Describe

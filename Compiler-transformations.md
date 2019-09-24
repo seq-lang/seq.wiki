@@ -154,12 +154,13 @@ w2 :=
     a = b
     a.__enter__()
     try:
-      _tmp = c
-      _tmp.__enter__()
-      try:
-        stmts 
-      finally: 
-        _tmp.__exit__()
+      if True:
+        _tmp = c
+        _tmp.__enter__()
+        try:
+          stmts 
+        finally: 
+          _tmp.__exit__()
     finally: 
       a.__exit__()
 ```

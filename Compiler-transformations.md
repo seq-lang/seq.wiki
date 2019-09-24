@@ -169,6 +169,18 @@ w2 :=
 
 ## C++ side
 
+- [ ] `for`
+
+```py
+l1 := l2
+l1 :=
+  for a in v:
+    stmts
+l2 :=
+  for a in v.__iter__():
+    stmts
+```
+
 - [ ] `@property`
 
 If a method `foo` of some type is annotated with `@property`, accessing it via `x.foo` is an implicit call (i.e. `x.foo()` if `foo` were not annotated with `@property`).

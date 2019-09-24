@@ -253,6 +253,16 @@ For sets, it'd be `x.add(a)`. For dicts, it'd be `x[key] = value`.
 
 Both sides of `is` must be of the same `class` type.
 
+- [ ] `not`
+
+```py
+s1 := s2
+s1 :=
+  not x
+s2 :=
+  not x.__bool__()
+```
+
 - [ ] pipes
 
 There are two kinds of pipelines: those that can be used as expressions and those that cannot. If a pipeline contains a generator (i.e. a stage that emits multiple values), it cannot be used as an expression (or, equivalently, its type is void).

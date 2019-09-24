@@ -32,6 +32,8 @@ const2:
   a.__init__(p)
 ```
 
+**Note: `__new__` overriding is disallowed now. Only classes implicitly override `__new__`.**
+
 - [ ] unpacking (TODO)
 
 - [x] type sugar

@@ -195,6 +195,18 @@ s2 :=
     stmts2
 ```
 
+- [ ] `while`
+
+```py
+s1 := s2
+s1 :=
+  while b:
+    stmts
+s2 :=
+  while b.__bool__():
+    stmts
+```
+
 - [ ] `for`
 
 ```py

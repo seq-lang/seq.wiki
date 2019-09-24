@@ -207,6 +207,10 @@ s2 :=
     stmts
 ```
 
+- [ ] `throw`
+
+Can only `throw` class instances for which the first member is of type `str`.
+
 - [ ] `@property`
 
 If a method `foo` of some type is annotated with `@property`, accessing it via `x.foo` is an implicit call (i.e. `x.foo()` if `foo` were not annotated with `@property`).

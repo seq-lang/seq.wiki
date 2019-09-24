@@ -263,6 +263,18 @@ s2 :=
   not x.__bool__()
 ```
 
+- [ ] `and` / `or`
+
+```py
+s1 := s2
+s1 :=
+  a and b
+  a or b
+s2 :=
+  a.__bool__() and b.__bool__()
+  a.__bool__() or b.__bool__()
+```
+
 - [ ] pipes
 
 There are two kinds of pipelines: those that can be used as expressions and those that cannot. If a pipeline contains a generator (i.e. a stage that emits multiple values), it cannot be used as an expression (or, equivalently, its type is void).

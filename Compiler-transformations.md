@@ -169,6 +169,16 @@ w2 :=
 
 ## C++ side
 
+- [ ] `del`
+
+```py
+s1 := s2
+s1 :=
+  del x
+s2 :=
+  x = typeof(x)()
+```
+
 - [ ] `if`
 
 ```py

@@ -231,6 +231,24 @@ If a method `foo` of some type is annotated with `@property`, accessing it via `
 
 If a function is called with too few arguments, the result is a partial call. For example, a function `f(x, y)` called as `f(10)` becomes a new function `g(x) == f(x, 10)`. This is used extensively in pipelines. Type parameter deduction must also work here.
 
+- [ ] comprehensions
+
+All comprehensions are transformed to the creation of an empty collection of the correct type followed by an insertion loop:
+
+```py
+s1 := s2
+s1 :=
+  x = [a for a in v]
+s2 :=
+  x = list[typeof(a))]
+  for a in v.__iter__():
+    x.append(a)
+```
+
+For sets, it'd be `x.add(a)`. For dicts, it'd be `x[key] = value`.
+
+**One exception:** in a single-level list comprehension where the iterator supports `__len__`, the empty list is created with this length as a constructor argument.
+
 - [ ] pipes
 
 There are two kinds of pipelines: those that can be used as expressions and those that cannot. If a pipeline contains a generator (i.e. a stage that emits multiple values), it cannot be used as an expression (or, equivalently, its type is void).

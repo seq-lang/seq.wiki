@@ -2,7 +2,7 @@ The list of current compiler transformations:
 
 ## OCaml side #hindley-milner
    
-- [ ] magic wrapping:
+- [x] magic wrapping:
 ```py
 cond := cond.__bool__() # Booleans
 IN 
@@ -34,12 +34,14 @@ const2:
 
 - [ ] unpacking (TODO)
 
-- [ ] type sugar
+- [x] type sugar
 ```py
 k'ACGT' := Kmer[length](s'ACGT')
 ```
 
-- [ ] `str.join` optimization
+- [ ] custom types and integers
+
+- [x] `str.join` optimization
 ```py
 j1 := str.cati_ext(gen)
 j1 :=
@@ -53,7 +55,7 @@ j1 :=
 ```
 
 
-- [ ] indices:
+- [x] indices:
 ```py
 a[i:j] := a.__slice__(i, j)
 a[:j] := a.__slice_left__(j)
@@ -62,10 +64,10 @@ a[i, j] := a[tuple(i, j)]
 a[expr] := a.__getitem__(expr)
 
 tuple.__getitem__(const_i) := LLVM tuple_get(const_i) # optimize __getitem__ on tuples
-# TODO: step
+# TODO: steps
 ```
 
-- [ ] comprehensions:
+- [x] comprehensions:
 ```py
 [a for b ... in c] := c2
 c2 :=
@@ -87,7 +89,10 @@ c2 :=
   for b ... in c: # this will get further transformed via for transformation
     _cph.insert(a, v)
   _cph
+```
 
+- [ ] generators
+```py
 (a for b ... in c) := c2 # generators
 c2 :=
   def _anon():
@@ -96,23 +101,23 @@ c2 :=
   _anon
 ```
 
-- [ ] assignments:
+- [x] assignments:
 ```py
 a[expr] = b := a.__setitem__(expr, b)
 ```
 
-- [ ] deletions:
+- [x] deletions:
 ```py
 del a[expr] := a.__delitem__(expr)
 ```
 > @arshajii: Anything called on `del var`?
 
-- [ ] prints
+- [x] prints
 ```py
 print s := print s.__str__()
 ```
 
-- [ ] for loops:
+- [x] for loops:
 ```py
 f1 := f2
 f1 :=
@@ -125,7 +130,7 @@ f2 :=
     stmts
 ```
 
-- [ ] class creation:
+- [x] class creation:
 ```py
 cls1 := cls2 
 cls1 := 
@@ -138,7 +143,7 @@ cls2 :=
       self.param = param # ∀ param ∈ PARAMS
 ```
 
-- [ ] `with`
+- [x] `with`
 ```py
 w1 := w2
 w1 :=

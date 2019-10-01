@@ -16,7 +16,7 @@ uop a := a.__uop__() # Unary operators
 
 a op b := a.__op__(b) OR b.__rop__(a)  # Binary operators
 
-a op= b := a.__iop__(b) # In-place operators
+a op= b := a.__iop__(b) # In-place operators (fallback to __op__)
 
 str(a) := a.__str__() # Constructor
 

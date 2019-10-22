@@ -20,3 +20,16 @@
 
 
 - **List()**: Am unable to create a string using `li = list(str)` instead `li = list(iter(str))` is used
+
+- **array\[\]()**: Unable to iterate through a for loop like:
+    ```
+    for x in arr:
+        <<do something>>
+    ```
+    Although I can do:
+    ```
+    for x in range(len(arr)):
+        j = arr[x]
+        <<do something>>
+    ```
+

@@ -33,3 +33,10 @@
         <<do something>>
     ```
 
+- **slicing**
+    ```
+    indices[b:] = [indices[b] + 1] * (r - b)
+
+    error: slice is currently only valid within an index expression
+    ```
+    

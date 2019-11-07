@@ -41,6 +41,7 @@
     ```
 
 - **unpacking iterables**
+    
     in itertools.seq `product(*iterables, repeat=1)` `chain(*iterables)` and `starmap(function, iterable)` involves unpacking iterables which is not supported in seq. 
     
     For example in python itertools.chain():

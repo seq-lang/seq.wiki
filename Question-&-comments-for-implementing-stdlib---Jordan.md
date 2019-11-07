@@ -39,4 +39,17 @@
 
     error: slice is currently only valid within an index expression
     ```
+
+- **unpacking iterables**
+    in itertools.seq `product(*iterables, repeat=1)` `chain(*iterables)` and `starmap(function, iterable)` involves unpacking iterables which is not supported in seq. 
+    For example in python itertools.chain():
+    ```
+    def chain(*iterables):
+    # chain('ABC', 'DEF') --> A B C D E F
+    for it in iterables:
+        for element in it:
+            yield element
+    ```
+
+
     

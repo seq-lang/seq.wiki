@@ -53,5 +53,8 @@
             yield element
     ```
 
+- **readability for large numbers**
 
+    Have underscores act as thousand separators, which for longer numbers can make them easier to read.
+    example: 1_000_000
     

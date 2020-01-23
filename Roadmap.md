@@ -22,7 +22,7 @@ In short, documenting both the Seq standard library, various APIs, and the compi
 Some system to manage packages, dependencies, and compiler versions.
 
 ## Python interoperability
-The parser re-work described in (1) above is also intended to further close the language gap between Seq and Python. As far as the standard library goes, we've implemented several Python standard library modules already (see [`stdlib/`](https://github.com/seq-lang/seq/tree/master/stdlib), and will more than likely add several more. Here are the modules we have currently (importantly, note that there may be various functions not yet implemented in these; documenting this in detail falls under (5) above):
+The parser re-work described in (1) above is also intended to further close the language gap between Seq and Python. As far as the standard library goes, we've implemented several Python standard library modules already (see [`stdlib/`](https://github.com/seq-lang/seq/tree/master/stdlib)), and will more than likely add several more. Here are the modules we have currently (importantly, note that there may be various functions not yet implemented in these; documenting this in detail falls under (5) above):
 
 - [x] bisect
 - [x] collections
